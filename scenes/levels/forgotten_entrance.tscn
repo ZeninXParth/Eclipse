@@ -5,6 +5,9 @@
 [ext_resource type="Script" path="res://scripts/ui/debug_hud.gd" id="3_hud"]
 [ext_resource type="Script" path="res://scripts/world/bench_checkpoint.gd" id="4_bench"]
 [ext_resource type="Script" path="res://scripts/world/transition_point.gd" id="5_gate"]
+[ext_resource type="Material" path="res://resources/shaders/gothic_tint_material.tres" id="6_gothic_mat"]
+[ext_resource type="Texture2D" path="res://resources/sprites/backgrounds/Purple.png" id="7_bg_tex"]
+[ext_resource type="TileSet" path="res://resources/tilesets/eclipse_terrain.tres" id="8_tileset"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1800, 60)
@@ -51,6 +54,21 @@ offset_top = -250.0
 offset_right = 1900.0
 offset_bottom = 850.0
 color = Color(0.06, 0.07, 0.1, 1)
+
+[node name="BackgroundPattern" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.28)
+texture_repeat = 2
+material = ExtResource("6_gothic_mat")
+offset_left = -200.0
+offset_top = -250.0
+offset_right = 1900.0
+offset_bottom = 850.0
+texture = ExtResource("7_bg_tex")
+stretch_mode = 1
+
+[node name="TerrainTileMap" type="TileMapLayer" parent="."]
+material = ExtResource("6_gothic_mat")
+tile_set = ExtResource("8_tileset")
 
 [node name="Geometry" type="StaticBody2D" parent="."]
 collision_mask = 0
