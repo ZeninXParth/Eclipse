@@ -291,14 +291,20 @@ func _on_died() -> void:
 	
 	# Award currency if GameManager/PlayerData is active
 	var gm_script = load("res://scripts/core/game_manager.gd")
+	var pd = null
 	if gm_script and gm_script.instance and gm_script.instance.player_data:
-		gm_script.instance.player_data.add_currency(currency_reward)
+		pd = gm_script.instance.player_data
 	elif is_inside_tree():
 		var tree := get_tree()
 		if tree and tree.root:
 			var gm = tree.root.get_node_or_null("GameManager")
 			if gm and gm.get("player_data") != null and gm.player_data != null:
-				gm.player_data.add_currency(currency_reward)
+				pd = gm.player_data
+	if pd != null:
+		var reward := currency_reward
+		if reward > 0 and "collected_items" in pd and pd.collected_items.has("lodestone_brooch"):
+			reward += maxi(1, int(ceil(float(reward) * 0.25)))
+		pd.add_currency(reward)
 	
 	if auto_respawn:
 		respawn_timer = respawn_delay
