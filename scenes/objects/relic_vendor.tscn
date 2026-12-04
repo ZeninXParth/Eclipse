@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/relic_vendor.gd" id="1_vendor"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vendor"]
+size = Vector2(64, 56)
+
+[node name="RelicVendor" type="Area2D"]
+collision_layer = 256
+collision_mask = 2
+script = ExtResource("1_vendor")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_vendor")
