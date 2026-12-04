@@ -280,6 +280,7 @@ var mantle_pull_offset: Vector2:
 @export_group("Ability Gating")
 @export var double_jump_unlocked: bool = false
 @export var mantle_unlocked: bool = false
+var hitbox_reach_multiplier: float = 1.0
 @export var dash_unlocked: bool = true
 @export var wall_jump_unlocked: bool = true
 
@@ -754,25 +755,25 @@ func _activate_hitbox() -> void:
 			dir_vector = Vector2(float(facing_direction), 0.0)
 			is_pogo = false
 			if hitbox_shape:
-				hitbox_shape.position = Vector2(facing_direction * 26.0, -20.0)
+				hitbox_shape.position = Vector2(facing_direction * 26.0 * hitbox_reach_multiplier, -20.0)
 				if hitbox_shape.shape is RectangleShape2D:
-					(hitbox_shape.shape as RectangleShape2D).size = Vector2(36.0, 30.0)
+					(hitbox_shape.shape as RectangleShape2D).size = Vector2(36.0 * hitbox_reach_multiplier, 30.0 * hitbox_reach_multiplier)
 		
 		AttackDirection.UP:
 			dir_vector = Vector2.UP
 			is_pogo = false
 			if hitbox_shape:
-				hitbox_shape.position = Vector2(0.0, -48.0)
+				hitbox_shape.position = Vector2(0.0, -48.0 * hitbox_reach_multiplier)
 				if hitbox_shape.shape is RectangleShape2D:
-					(hitbox_shape.shape as RectangleShape2D).size = Vector2(40.0, 32.0)
+					(hitbox_shape.shape as RectangleShape2D).size = Vector2(40.0 * hitbox_reach_multiplier, 32.0 * hitbox_reach_multiplier)
 		
 		AttackDirection.DOWN:
 			dir_vector = Vector2.DOWN
 			is_pogo = true
 			if hitbox_shape:
-				hitbox_shape.position = Vector2(0.0, 4.0)
+				hitbox_shape.position = Vector2(0.0, 4.0 * hitbox_reach_multiplier)
 				if hitbox_shape.shape is RectangleShape2D:
-					(hitbox_shape.shape as RectangleShape2D).size = Vector2(36.0, 26.0)
+					(hitbox_shape.shape as RectangleShape2D).size = Vector2(36.0 * hitbox_reach_multiplier, 26.0 * hitbox_reach_multiplier)
 	
 	hitbox.damage = attack_damage
 	hitbox.knockback_force = attack_knockback_force
@@ -1385,8 +1386,8 @@ func _handle_mantle(delta: float) -> void:
 		mantle_timer -= delta
 		
 		var jump_pressed: bool = (_last_jump_pressed_this_frame or jump_buffer_timer > 0.0) if input_override_enabled else Input.is_action_just_pressed("jump")
-		var up_pressed: bool = simulated_move_up if input_override_enabled else Input.is_action_just_pressed("ui_up")
-		var down_pressed: bool = simulated_move_down if input_override_enabled else Input.is_action_just_pressed("ui_down")
+		var up_pressed: bool = simulated_move_up if input_override_enabled else (Input.is_action_just_pressed("move_up") or Input.is_action_just_pressed("ui_up"))
+		var down_pressed: bool = simulated_move_down if input_override_enabled else (Input.is_action_just_pressed("move_down") or Input.is_action_just_pressed("ui_down"))
 		
 		if jump_pressed or up_pressed or mantle_timer <= 0.0:
 			position += Vector2(float(facing_direction) * mantle_pull_offset.x, mantle_pull_offset.y)
