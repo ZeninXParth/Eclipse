@@ -8,6 +8,7 @@
 [ext_resource type="Material" path="res://resources/shaders/gothic_tint_material.tres" id="6_gothic_mat"]
 [ext_resource type="Texture2D" path="res://resources/sprites/backgrounds/Purple.png" id="7_bg_tex"]
 [ext_resource type="TileSet" path="res://resources/tilesets/eclipse_terrain.tres" id="8_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/objects/relic_vendor.tscn" id="9_vendor"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1800, 60)
@@ -145,6 +146,9 @@ bench_name = "Forgotten Sanctum Bench"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bench_Entrance"]
 position = Vector2(0, -20)
 shape = SubResource("RectangleShape2D_bench_col")
+
+[node name="RelicVendor" parent="." instance=ExtResource("9_vendor")]
+position = Vector2(340, 500)
 
 [node name="Gate_East" type="Area2D" parent="."]
 position = Vector2(1700, 450)
