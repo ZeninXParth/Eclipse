@@ -2,10 +2,6 @@
 ECLIPSE: Echoes of the Forgotten — Game Logic & Developer Onboarding Guide
 ================================================================================
 
-Welcome to the ECLIPSE development team! This document is a complete technical
-guide to the game logic, system architecture, physics formulas, combat pipelines,
-and state machines powering the project.
-
 Whether you are implementing a new enemy, designing a room, adding an ability,
 or tuning gameplay feel, this guide explains how the entire codebase connects
 and how to contribute without breaking existing functionality.
