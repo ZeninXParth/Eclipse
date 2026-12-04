@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
 			can_sit = false
 		
 		if can_sit:
-			var wants_rest: bool = Input.is_action_just_pressed("move_up")
+			var wants_rest: bool = Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("move_up")
 			if not wants_rest and _player_in_range.get("input_override_enabled") == true:
 				wants_rest = _player_in_range.get("simulated_move_up")
 			if wants_rest:
