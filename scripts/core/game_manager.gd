@@ -7,6 +7,7 @@ extends Node
 
 const PlayerDataScript = preload("res://scripts/core/player_data.gd")
 const RoomBaseScript = preload("res://scripts/world/room_base.gd")
+const RelicVendorScript = preload("res://scripts/world/relic_vendor.gd")
 
 signal transition_started(from_room: String, to_room: String)
 signal transition_completed(to_room: String, target_gate_id: String)
@@ -80,6 +81,12 @@ func _locate_active_room_and_player() -> void:
 	
 	if _current_player and not _current_player.player_died.is_connected(respawn_at_last_bench):
 		_current_player.player_died.connect(respawn_at_last_bench)
+	if _current_player:
+		var am := get_node_or_null("/root/AudioManager")
+		if am and am.has_method("connect_player"):
+			am.connect_player(_current_player)
+		if player_data:
+			RelicVendorScript.apply_relics_to_player(_current_player, player_data)
 
 
 func change_room(target_room_path: String, target_gate_id: String, travel_direction: Vector2 = Vector2.ZERO, instant: bool = false, sync_stats: bool = true) -> void:
