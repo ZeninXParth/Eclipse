@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/map_overlay.gd" id="1_map"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_parchment"]
+bg_color = Color(0.11, 0.09, 0.08, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.76, 0.64, 0.42, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MapOverlay" type="CanvasLayer"]
+process_mode = 3
+layer = 105
+visible = false
+script = ExtResource("1_map")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ParchmentPanel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(1040, 490)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_parchment")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/ParchmentPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/ParchmentPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="CenterContainer/ParchmentPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "CARTOGRAPHY — ECHOES OF THE FORGOTTEN"
+horizontal_alignment = 1
+
+[node name="MapCanvas" type="Control" parent="CenterContainer/ParchmentPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(1000, 400)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/ParchmentPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Rooms Discovered: 0 / 4   |   Stygian Shards: 0   |   [M / Tab] Close"
+horizontal_alignment = 1
