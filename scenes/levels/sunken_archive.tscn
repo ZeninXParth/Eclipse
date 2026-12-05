@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/walker_enemy.tscn" id="5_walker"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/flyer_enemy.tscn" id="6_flyer"]
 [ext_resource type="Script" path="res://scripts/combat/hazard_zone.gd" id="7_hazard"]
+[ext_resource type="Material" path="res://resources/shaders/gothic_tint_material.tres" id="8_gothic_mat"]
+[ext_resource type="Texture2D" path="res://resources/sprites/backgrounds/Blue.png" id="9_bg_tex"]
+[ext_resource type="TileSet" path="res://resources/tilesets/eclipse_terrain.tres" id="10_tileset"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_west_floor"]
 size = Vector2(450, 50)
@@ -59,6 +62,21 @@ offset_top = -300.0
 offset_right = 2400.0
 offset_bottom = 950.0
 color = Color(0.05, 0.06, 0.09, 1)
+
+[node name="BackgroundPattern" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.25)
+texture_repeat = 2
+material = ExtResource("8_gothic_mat")
+offset_left = -200.0
+offset_top = -300.0
+offset_right = 2400.0
+offset_bottom = 950.0
+texture = ExtResource("9_bg_tex")
+stretch_mode = 1
+
+[node name="TerrainTileMap" type="TileMapLayer" parent="."]
+material = ExtResource("8_gothic_mat")
+tile_set = ExtResource("10_tileset")
 
 [node name="Geometry" type="StaticBody2D" parent="."]
 collision_mask = 0
