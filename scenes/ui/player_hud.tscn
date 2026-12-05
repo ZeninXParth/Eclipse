@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/player_hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.06, 0.06, 0.10, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.35, 0.65, 0.70)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="PlayerHUD" type="CanvasLayer"]
+layer = 50
+visible = false
+script = ExtResource("1_hud")
+
+[node name="TopLeftPanel" type="PanelContainer" parent="."]
+offset_left = 18.0
+offset_top = 16.0
+offset_right = 278.0
+offset_bottom = 104.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="TopLeftPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TopLeftPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MasksLabel" type="Label" parent="TopLeftPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "MASKS  ◆ ◆ ◆ ◆ ◆ "
+
+[node name="SoulRow" type="HBoxContainer" parent="TopLeftPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SoulTitle" type="Label" parent="TopLeftPanel/MarginContainer/VBoxContainer/SoulRow"]
+layout_mode = 2
+text = "SOUL"
+
+[node name="SoulBar" type="ProgressBar" parent="TopLeftPanel/MarginContainer/VBoxContainer/SoulRow"]
+custom_minimum_size = Vector2(150, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 99.0
+show_percentage = false
+
+[node name="ShardsLabel" type="Label" parent="TopLeftPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "SHARDS  0"
+
+[node name="BottomRightHint" type="Label" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -34.0
+offset_right = -16.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "[E] Interact   |   [M] Map   |   [Esc] Pause"
+horizontal_alignment = 2
