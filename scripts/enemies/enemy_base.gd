@@ -277,6 +277,10 @@ func _on_hurtbox_hit_received(hit_data: RefCounted) -> void:
 
 func _on_health_damaged(amount: int) -> void:
 	damaged.emit(amount, health_component.current_health if health_component else max_health)
+	if is_inside_tree():
+		var am := get_node_or_null("/root/AudioManager")
+		if am and am.has_method("play_sfx"):
+			am.play_sfx("impact_hit", 0.08)
 
 
 func _on_died() -> void:
@@ -288,6 +292,10 @@ func _on_died() -> void:
 	if hitbox:
 		hitbox.deactivate()
 	died.emit()
+	if is_inside_tree():
+		var am := get_node_or_null("/root/AudioManager")
+		if am and am.has_method("play_sfx"):
+			am.play_sfx("alien_sound", 0.06, -3.0)
 	
 	# Award currency if GameManager/PlayerData is active
 	var gm_script = load("res://scripts/core/game_manager.gd")
