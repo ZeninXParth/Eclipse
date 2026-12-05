@@ -85,6 +85,8 @@ func _locate_active_room_and_player() -> void:
 		var am := get_node_or_null("/root/AudioManager")
 		if am and am.has_method("connect_player"):
 			am.connect_player(_current_player)
+		if am and am.has_method("play_bgm"):
+			am.play_bgm("bgm_horror")
 		if player_data:
 			RelicVendorScript.apply_relics_to_player(_current_player, player_data)
 
