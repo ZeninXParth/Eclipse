@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/ability_pickup.tscn" id="4_pickup"]
 [ext_resource type="Script" path="res://scripts/world/transition_point.gd" id="5_gate"]
 [ext_resource type="Script" path="res://scripts/ui/debug_hud.gd" id="6_hud"]
+[ext_resource type="Material" path="res://resources/shaders/gothic_tint_material.tres" id="7_gothic_mat"]
+[ext_resource type="Texture2D" path="res://resources/sprites/backgrounds/Blue.png" id="8_bg_tex"]
+[ext_resource type="TileSet" path="res://resources/tilesets/eclipse_terrain.tres" id="9_tileset"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1700, 60)
@@ -52,6 +55,21 @@ offset_top = -300.0
 offset_right = 1800.0
 offset_bottom = 900.0
 color = Color(0.03, 0.04, 0.07, 1)
+
+[node name="BackgroundPattern" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.25)
+texture_repeat = 2
+material = ExtResource("7_gothic_mat")
+offset_left = -200.0
+offset_top = -300.0
+offset_right = 1800.0
+offset_bottom = 900.0
+texture = ExtResource("8_bg_tex")
+stretch_mode = 1
+
+[node name="TerrainTileMap" type="TileMapLayer" parent="."]
+material = ExtResource("7_gothic_mat")
+tile_set = ExtResource("9_tileset")
 
 [node name="CathedralArches" type="Node2D" parent="."]
 
