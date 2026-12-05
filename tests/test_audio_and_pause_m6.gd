@@ -6,6 +6,8 @@ extends SceneTree
 const PlayerScene = preload("res://scenes/player/player.tscn")
 const PlayerDataScript = preload("res://scripts/core/player_data.gd")
 const RelicVendorScene = preload("res://scenes/objects/relic_vendor.tscn")
+const TitleScreenScene = preload("res://scenes/ui/title_screen.tscn")
+const DemoVictoryScene = preload("res://scenes/ui/demo_victory_screen.tscn")
 
 var _total: int = 0
 var _passed: int = 0
@@ -23,6 +25,7 @@ func _initialize() -> void:
 	_test_pause_menu()
 	_test_map_overlay()
 	_test_relic_vendor()
+	_test_title_victory_and_hud()
 
 	print("\n========================================================")
 	print("  M6 AUDIO & PAUSE MENU TEST RESULTS SUMMARY:")
@@ -150,3 +153,23 @@ func _test_relic_vendor() -> void:
 
 	player.queue_free()
 	vendor.queue_free()
+
+
+func _test_title_victory_and_hud() -> void:
+	print("\n--- Test Suite 5: TitleScreen, DemoVictoryScreen & PlayerHUD ---")
+	var title := TitleScreenScene.instantiate()
+	root.add_child(title)
+	_assert(title != null, "TitleScreen instantiates cleanly")
+	title.queue_free()
+
+	var vic := DemoVictoryScene.instantiate()
+	root.add_child(vic)
+	_assert(not vic.visible, "DemoVictoryScreen starts hidden")
+	vic.show_victory()
+	_assert(vic.visible and paused, "show_victory displays overlay and pauses")
+	vic.close_victory()
+	_assert(not vic.visible and not paused, "close_victory hides overlay and unpauses")
+	vic.queue_free()
+
+	var hud = root.get_node_or_null("PlayerHUD")
+	_assert(hud != null, "PlayerHUD autoload present")
